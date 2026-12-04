@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070812">
+<title>The Night I Stole Back Your Smile</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap');
+:root{--night:#070812;--violet:#a98bff;--rose:#ff9dc7;--ice:#b9d8ff;--gold:#f5d6a1}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--night);color:#f8f4ff;font-family:'DM Sans',sans-serif;overflow:hidden}
+body{overscroll-behavior:none}button{font:inherit;color:inherit}
+#universe{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,#39204d 0%,#15142d 38%,#070812 78%)}
+#stars,#dust{position:absolute;inset:0;width:100%;height:100%}
+.aurora{position:absolute;width:130vw;height:70vh;left:-15vw;top:-25vh;filter:blur(55px);opacity:.26;background:conic-gradient(from 180deg at 50% 50%,transparent,#9b6aff55,#5ecbff33,transparent,#f98eb855,transparent);animation:aurora 19s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate3d(8vw,15vh,0) rotate(18deg) scale(1.15)}}
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse,transparent 25%,#05050caa 100%);pointer-events:none}
+.scene{position:absolute;inset:0;display:grid;place-items:center;padding:clamp(20px,5vw,60px);opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity 1s ease,transform 1.5s cubic-bezier(.2,.7,.1,1),visibility 1s}
+.scene.active{opacity:1;visibility:visible;transform:scale(1)}
+.content{position:relative;z-index:4;width:min(760px,100%);text-align:center}
+.kicker{font-size:9px;letter-spacing:.42em;text-transform:uppercase;color:#c5b9e5;opacity:.8}
+h1,h2,.serif{font-family:'Cormorant Garamond',serif;font-weight:300}
+h1{font-size:clamp(58px,13vw,132px);line-height:.78;letter-spacing:-.055em;margin:26px 0}
+h1 span{display:block;color:var(--rose);font-style:italic;font-size:.86em;margin-top:14px}
+h2{font-size:clamp(43px,9vw,88px);line-height:.9;letter-spacing:-.04em;margin:20px 0}
+.copy{font-size:clamp(13px,2vw,16px);line-height:1.9;color:#d3cde0;font-weight:300;max-width:510px;margin:20px auto}
+.micro{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#9b91ae}
+.cta{position:relative;margin-top:25px;border:1px solid #f8d7f077;border-radius:100px;padding:15px 24px;background:linear-gradient(110deg,#ffffff0e,#d2a7ff1a);backdrop-filter:blur(12px);font-size:10px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:.3s;box-shadow:0 0 35px #b77bff12}
+.cta:before{content:"";position:absolute;inset:-5px;border:1px solid #ffffff12;border-radius:inherit;transition:.3s}
+.cta:hover{background:#ffffff1c;box-shadow:0 0 50px #ce9bff33;transform:translateY(-2px)}
+.skip{position:fixed;right:18px;top:18px;z-index:20;border:0;background:transparent;color:#b9adc9;font-size:9px;letter-spacing:.15em;text-transform:uppercase;opacity:.65;cursor:pointer}
+.progress{position:fixed;z-index:20;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:7px;align-items:center}
+.progress i{display:block;width:4px;height:4px;border-radius:50%;background:#ffffff35;transition:.4s}
+.progress i.on{width:22px;border-radius:4px;background:#f3b4d2;box-shadow:0 0 12px #ff9dc7}
+.portal-wrap{width:min(82vw,440px);aspect-ratio:1;position:relative;margin:0 auto 28px;perspective:1000px}
+.portal{position:absolute;inset:8%;border-radius:50%;transform-style:preserve-3d;transform:rotateX(67deg) rotateZ(-15deg);border:1px solid #e7c4ff99;box-shadow:0 0 35px #b17bff66,inset 0 0 30px #9b72ff55;animation:portalspin 18s linear infinite}
+.portal:before,.portal:after{content:"";position:absolute;inset:9%;border-radius:50%;border:1px solid #ffbde988;transform:translateZ(25px);box-shadow:0 0 24px #ff9dc755}
+.portal:after{inset:-8%;transform:translateZ(-25px);border-color:#a9d5ff66}
+.core{position:absolute;inset:25%;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff4ff,#d5a9ff 9%,#7447aa 28%,#17112f 63%,#080814 78%);box-shadow:inset -18px -22px 40px #05050e,0 0 75px #b68bff88;animation:corepulse 4s ease-in-out infinite}
+.core:after{content:"";position:absolute;inset:-17%;border-radius:50%;border:1px solid #fff5}
+@keyframes portalspin{to{transform:rotateX(67deg) rotateZ(345deg)}}@keyframes corepulse{50%{transform:scale(1.045);filter:brightness(1.25)}}
+.world{position:relative;width:min(80vw,440px);aspect-ratio:1;margin:0 auto 22px;perspective:900px}
+.city{position:absolute;inset:12%;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-25deg);animation:cityfloat 9s ease-in-out infinite}
+@keyframes cityfloat{50%{transform:rotateX(54deg) rotateZ(-18deg) translateY(-10px)}}
+.building{position:absolute;bottom:25%;width:14%;background:linear-gradient(90deg,#2a294d,#6c5a91,#24203f);border:1px solid #bba7ff66;box-shadow:0 0 20px #a88dff22}
+.building:after{content:"";position:absolute;inset:5px;background:repeating-linear-gradient(0deg,transparent 0 9px,#f8c9ff88 10px 11px);opacity:.45}
+.b1{height:42%;left:15%}.b2{height:65%;left:34%;width:18%}.b3{height:32%;left:59%;width:12%}.b4{height:53%;left:76%;width:10%}
+.ground{position:absolute;left:4%;right:4%;bottom:12%;height:24%;background:linear-gradient(90deg,#31244e,#6c467a,#252345);transform:rotateX(65deg);border:1px solid #c7a7ff66;box-shadow:0 0 40px #ad82ff55}
+.moon{position:absolute;width:22%;aspect-ratio:1;border-radius:50%;right:8%;top:6%;background:radial-gradient(circle at 35% 30%,#fff,#d5d9ff 25%,#7275a8 70%,#34304d);box-shadow:0 0 45px #b6c5ff77}
+.orbit{position:absolute;inset:0;border:1px solid #d5b4ff55;border-radius:50%;transform:rotateX(70deg) rotateZ(25deg)}
+.glass{padding:clamp(24px,6vw,48px);border:1px solid #ffffff22;background:linear-gradient(135deg,#ffffff12,#ffffff04);backdrop-filter:blur(18px);box-shadow:0 25px 100px #0006;border-radius:3px;position:relative}
+.glass:before{content:"";position:absolute;inset:8px;border:1px solid #ffffff0d;pointer-events:none}
+.wordmark{font-size:clamp(12px,2vw,16px);letter-spacing:.3em;color:#f4c7df;text-transform:uppercase}
+.answer{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:25px}
+.choice{background:#ffffff0a;border:1px solid #ffffff35;padding:13px 18px;border-radius:99px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.choice:hover{background:#ffffff20}
+#touchline{height:20px;color:#d5b0d0;font-size:11px;margin-top:16px}
+#secret{display:none;margin-top:24px;font-family:'Cormorant Garamond',serif;font-size:clamp(30px,7vw,54px);line-height:1.05;color:#ffd3e7}
+#secret.show{display:block;animation:reveal 1.3s both}@keyframes reveal{from{opacity:0;filter:blur(12px);transform:translateY(12px)}to{opacity:1;filter:blur(0);transform:none}}
+.endingline{font-size:clamp(23px,5vw,38px);line-height:1.35;color:#f8ddeb}
+.signature{font-family:'Cormorant Garamond',serif;font-size:28px;color:#ffc0d9;font-style:italic;margin-top:28px}
+.flash{position:fixed;inset:0;background:white;z-index:30;opacity:0;pointer-events:none}
+.flash.go{animation:flash .9s ease}@keyframes flash{15%{opacity:.8}100%{opacity:0}}
+@media(max-height:700px){.portal-wrap{width:min(55vh,340px);margin-bottom:8px}.world{width:min(55vh,340px)}h1{font-size:clamp(48px,10vw,90px)}.copy{margin:12px auto}.cta{margin-top:12px}}
+</style>
+</head>
+<body>
+<div id="universe"><canvas id="stars"></canvas><canvas id="dust"></canvas><div class="aurora"></div><div class="vignette"></div></div>
+<button class="skip" id="skip" onclick="next()">skip scene ↗</button>
+<div class="flash" id="flash"></div>
+<div class="progress" id="progress"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<section class="scene active" id="s0">
+ <div class="content">
+  <div class="kicker">a transmission from somewhere after midnight</div>
+  <div class="portal-wrap"><div class="portal"></div><div class="core"></div></div>
+  <div class="micro">incoming message · recipient: Areshey</div>
+  <h1>Don't be<br><span>mad at the moon.</span></h1>
+  <p class="copy">It kept me up there a little too long last night. I have a feeling you know exactly what I mean.</p>
+  <button class="cta" onclick="next()">Open the transmission</button>
+ </div>
+</section>
+
+<section class="scene" id="s1">
+ <div class="content">
+  <div class="kicker">location · the city that never sleeps (unlike me)</div>
+  <div class="world"><div class="moon"></div><div class="orbit"></div><div class="city"><div class="ground"></div><div class="building b1"></div><div class="building b2"></div><div class="building b3"></div><div class="building b4"></div></div></div>
+  <h2>One tiny<br><span style="color:var(--ice);font-style:italic">plot twist.</span></h2>
+  <p class="copy">You were there, waiting to talk. I was there too… until sleep pulled the emergency exit on me. Not my finest performance, I admit.</p>
+  <button class="cta" onclick="next()">See what I mean</button>
+ </div>
+</section>
+
+<section class="scene" id="s2">
+ <div class="content">
+  <div class="kicker">evidence recovered from last night</div>
+  <div class="glass">
+   <div class="micro">last known words · classified as dangerously cute</div>
+   <h2 style="margin:28px 0;color:#ffc0dc">“Tumse matlab.”</h2>
+   <p class="copy">I replayed that line and, honestly, I can hear the attitude through the screen. Madam was clearly not impressed.</p>
+   <p class="copy" style="color:#f0c4dc">And here I am, presenting my official defence:</p>
+   <div class="wordmark">I was defeated by a pillow.</div>
+  </div>
+  <button class="cta" onclick="next()">Objection? Continue</button>
+ </div>
+</section>
+
+<section class="scene" id="s3">
+ <div class="content">
+  <div class="kicker">a very important scientific experiment</div>
+  <h2>What is the<br><span style="color:var(--rose);font-style:italic">actual charge?</span></h2>
+  <p class="copy">Choose the verdict, your honour. I promise not to fall asleep during the hearing.</p>
+  <div class="answer">
+   <button class="choice" onclick="verdict(0)">Negligence of cuddly conversation</button>
+   <button class="choice" onclick="verdict(1)">Excessive pillow attachment</button>
+   <button class="choice" onclick="verdict(2)">All of the above, obviously</button>
+  </div>
+  <div id="touchline">The court is waiting for its favourite judge.</div>
+  <button class="cta" id="verdictNext" style="display:none" onclick="next()">Deliver my sentence</button>
+ </div>
+</section>
+
+<section class="scene" id="s4">
+ <div class="content">
+  <div class="kicker">signal from the heart · no filters</div>
+  <div class="glass">
+   <div class="wordmark">Areshey, listen.</div>
+   <h2 style="margin-top:26px">I know it wasn't<br><span style="color:var(--rose);font-style:italic">just about sleep.</span></h2>
+   <p class="copy">You wanted a little time with me, and I wasn't there when you wanted me. I understand why that felt disappointing. I'm genuinely sorry.</p>
+   <p class="copy">You don't have to switch from annoyed to happy in one second. I just want you to know that your little moments matter to me — even the ordinary late-night ones.</p>
+  </div>
+  <button class="cta" onclick="next()">There's one thing left</button>
+ </div>
+</section>
+
+<section class="scene" id="s5">
+ <div class="content">
+  <div class="kicker">final transmission · priority: make her smile</div>
+  <div class="portal-wrap" style="width:min(48vw,260px);margin-bottom:12px"><div class="portal"></div><div class="core"></div></div>
+  <div class="endingline">I don't need the whole universe to be perfect.<br><span style="color:var(--rose);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35em">Just one little smile from you.</span></div>
+  <p class="copy">You can keep the attitude. Actually, keep it — it suits you. Just let me make it up to you, one proper conversation at a time.</p>
+  <button class="cta" onclick="reveal()">One last little secret</button>
+  <div id="secret">I missed you, sleepyhead.<br><span style="font-size:.65em;color:#f4d5e6">And I owe you a very awake conversation.</span></div>
+  <div class="signature">— Ali Areeshay</div>
+  <div class="micro" style="margin-top:18px">end of transmission · beginning of us talking again?</div>
+ </div>
+</section>
+<script>
+const scenes=[...document.querySelectorAll('.scene')];let current=0;
+function next(){if(current>=scenes.length-1)return;document.getElementById('flash').classList.remove('go');void document.getElementById('flash').offsetWidth;document.getElementById('flash').classList.add('go');scenes[current].classList.remove('active');current++;scenes[current].classList.add('active');document.querySelectorAll('#progress i').forEach((d,i)=>d.classList.toggle('on',i===current));document.getElementById('skip').style.display=current===5?'none':'block'}
+function verdict(n){let a=['A serious offence. I accept the charge.','The pillow has been taken into custody.','A unanimous verdict. I really am in trouble.'];document.getElementById('touchline').textContent=a[n]+' Your honour is frighteningly adorable.';document.getElementById('verdictNext').style.display='inline-block';document.querySelectorAll('.choice').forEach(b=>b.style.opacity='.45')}
+function reveal(){document.getElementById('secret').classList.add('show');document.querySelector('.signature').scrollIntoView({block:'nearest',behavior:'smooth'});burst()}
+function burst(){for(let i=0;i<50;i++){let d=document.createElement('div');d.style.cssText=`position:fixed;z-index:40;left:${Math.random()*100}vw;top:${Math.random()*100}vh;width:${2+Math.random()*4}px;height:${2+Math.random()*4}px;border-radius:50%;background:${['#ffc4df','#bba1ff','#b9d8ff'][i%3]};box-shadow:0 0 12px currentColor;pointer-events:none;animation:fade 2s ease-out forwards`;document.body.appendChild(d);setTimeout(()=>d.remove(),2100)}}
+const style=document.createElement('style');style.textContent='@keyframes fade{to{transform:translateY(-80px) scale(0);opacity:0}}';document.head.appendChild(style);
+document.getElementById('skip').addEventListener('click',()=>{if(current<scenes.length-1)next()});
+// Layered starfields, drawn locally for reliable GitHub Pages hosting.
+function field(id,count,size){const c=document.getElementById(id),x=c.getContext('2d');let w,h,pts=[];function fit(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio;c.style.width='100%';c.style.height='100%';pts=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:(.3+Math.random()*size)*devicePixelRatio,p:Math.random()*6.28,s:.003+Math.random()*.009}))}function draw(t){x.clearRect(0,0,w,h);for(const q of pts){let a=.25+.55*(.5+.5*Math.sin(t*q.s+q.p));x.fillStyle=`rgba(225,218,255,${a})`;x.beginPath();x.arc(q.x,q.y,q.r,0,Math.PI*2);x.fill()}requestAnimationFrame(draw)}addEventListener('resize',fit);fit();requestAnimationFrame(draw)}
+field('stars',180,1.4);field('dust',65,2.4);
+</script>
+</body>
+</html>
