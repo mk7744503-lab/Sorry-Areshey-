@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#090711">
+<title>One More Minute, Areshey</title>
+<style>
+:root{--pink:#ff8fbd;--rose:#ffbfd7;--ink:#090711;--muted:#c9b8c8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#38203b 0%,#130e20 38%,#080710 78%);color:#fff;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.65}
+main{position:relative;z-index:1}.screen{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:34px 20px;position:relative;overflow:hidden}.wrap{width:min(720px,100%);text-align:center}.eyebrow{font:600 10px/1.5 system-ui,sans-serif;letter-spacing:.35em;text-transform:uppercase;color:#f2a9c8}.hero h1{font-size:clamp(48px,12vw,100px);line-height:.92;font-weight:400;letter-spacing:-.055em;margin:20px 0}.hero h1 em{color:var(--pink);font-weight:400}.sub{font:14px/1.8 system-ui,sans-serif;color:#d5c6d6;max-width:430px;margin:22px auto}.orb{width:min(62vw,270px);aspect-ratio:1;border-radius:50%;margin:35px auto 30px;position:relative;background:radial-gradient(circle at 35% 30%,#ffe0ec 0%,#f58ab8 8%,#9b477c 27%,#3a1e4d 55%,#100d20 72%);box-shadow:inset -22px -25px 55px #070611,0 0 60px #e86da64c,0 0 130px #ad5e9b35;animation:float 5s ease-in-out infinite;transform-style:preserve-3d}.orb:before,.orb:after{content:"";position:absolute;border:1px solid #ffc5e477;border-radius:50%;inset:-13px;transform:rotateX(70deg) rotateZ(-20deg)}.orb:after{inset:-30px;transform:rotateX(72deg) rotateZ(35deg);border-color:#e9a8e255}
+@keyframes float{50%{transform:translateY(-12px) rotateY(12deg) rotateX(-5deg)}}
+button{border:1px solid #ffc0d888;background:linear-gradient(135deg,#f5a0c5,#b95b91);color:#230d20;border-radius:99px;padding:15px 25px;font:700 11px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 35px #df76a633;transition:.25s}button:active{transform:scale(.96)}button.secondary{background:#ffffff0a;color:#f9d9e8;border-color:#ffffff30;box-shadow:none}
+.hint{font:11px system-ui,sans-serif;color:#a996aa;margin-top:17px}
+.card{background:linear-gradient(145deg,#ffffff12,#ffffff05);border:1px solid #ffffff20;border-radius:26px;padding:clamp(24px,6vw,44px);backdrop-filter:blur(18px);box-shadow:0 25px 90px #0005;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s}
+.card h2{font-size:clamp(34px,8vw,58px);font-weight:400;line-height:1.03;margin:15px 0 20px}.card p{font:14px/1.9 system-ui,sans-serif;color:#d9cbd9}.pink{color:var(--pink);font-style:italic}
+.choices{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}.hidden{display:none!important}
+#noBtn{position:relative}.tiny{font:11px system-ui,sans-serif;color:#bcaabd;margin-top:20px}
+.heartfield{height:130px;position:relative;margin:20px auto}.heart{position:absolute;left:50%;top:50%;font-size:38px;color:#ff8fbd;transform:translate(-50%,-50%);filter:drop-shadow(0 0 18px #ff7ab6);animation:beat 1.2s infinite}.heart:before{content:"";position:absolute;inset:-25px;border:1px solid #ff9cc755;border-radius:50%;animation:ring 2.5s infinite}
+@keyframes beat{50%{transform:translate(-50%,-50%) scale(1.18)}}@keyframes ring{to{transform:scale(1.7);opacity:0}}
+.reveal{font-size:clamp(28px,7vw,48px);line-height:1.2}.footer{font:10px system-ui,sans-serif;letter-spacing:.15em;color:#9c879d;margin-top:35px}
+.spark{position:fixed;z-index:5;pointer-events:none;font-size:18px;animation:rise 1.8s ease-out forwards}@keyframes rise{to{transform:translate(var(--dx),-110vh) rotate(360deg);opacity:0}}
+@media(min-width:700px){.screen{padding:60px 28px}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<main>
+<section class="screen hero" id="home">
+ <div class="wrap">
+  <div class="eyebrow">a tiny universe, with one very specific person in mind</div>
+  <div class="orb" aria-hidden="true"></div>
+  <h1>Hey,<br><em>Areshey.</em></h1>
+  <p class="sub">I have a small announcement. And before you give me that look… yes, I know I am in trouble.</p>
+  <button onclick="go('message')">Enter my little universe</button>
+  <div class="hint">Best experienced with sound on your own imagination ✦</div>
+ </div>
+</section>
+<section class="screen hidden" id="message">
+ <div class="wrap"><div class="eyebrow">chapter 01 · the great sleepyhead incident</div>
+  <div class="card tilt">
+   <div class="pink">A very serious investigation</div>
+   <h2>So… I fell asleep.</h2>
+   <p>And you were left with the last word: <span class="pink">“Tumse matlab.”</span></p>
+   <p>In my defence, my eyes decided to log out without asking management. Terrible teamwork. Zero professionalism.</p>
+   <p>But I get it. You wanted me there, talking to you — and I disappeared right when you wanted a little more of me. I'm sorry, meri jaan.</p>
+   <div class="choices"><button onclick="go('tease')">Continue, sleepyhead</button></div>
+  </div>
+ </div>
+</section>
+<section class="screen hidden" id="tease">
+ <div class="wrap"><div class="eyebrow">chapter 02 · a small confession</div>
+  <div class="card tilt">
+   <h2>Can I say something?</h2>
+   <p>You can act all annoyed. You can take your sweet time replying. You can even make me work for that smile.</p>
+   <p>But don't think I didn't notice how quiet my little universe feels when you're not talking to me.</p>
+   <p>And honestly… your attitude is dangerously cute. Very inconvenient for a man trying to apologise properly.</p>
+   <div class="choices"><button onclick="go('question')">One tiny question</button></div>
+  </div>
+ </div>
+</section>
+<section class="screen hidden" id="question">
+ <div class="wrap"><div class="eyebrow">chapter 03 · the important part</div>
+  <div class="card tilt">
+   <div class="heartfield"><div class="heart">♥</div></div>
+   <h2>Can I borrow<br><span class="pink">one smile?</span></h2>
+   <p>No pressure to stop being annoyed instantly. I just want to make it a little harder for you to stay mad at me.</p>
+   <div class="choices"><button onclick="go('final');celebrate()">Okay, you get one</button><button class="secondary" id="noBtn" onclick="playfulNo()">Not yet</button></div>
+   <div class="tiny" id="teaseLine">I can be patient. (I can try.)</div>
+  </div>
+ </div>
+</section>
+<section class="screen hidden" id="final">
+ <div class="wrap"><div class="eyebrow">final chapter · no dramatic speeches, promise</div>
+  <div class="card">
+   <div class="heartfield"><div class="heart">♥</div></div>
+   <div class="reveal">I choose you<br><span class="pink">even on the grumpy days.</span></div>
+   <p>Next time, I'll try not to let sleep steal my place beside you. And you… save a little of that teasing for me, okay?</p>
+   <p>I'm sorry, Areshey. Come back when you feel like it. I'll be right here — hopefully awake this time.</p>
+   <div class="pink" style="font-size:20px;margin-top:24px">— Ali Areeshay</div>
+   <div class="footer">MADE WITH A LITTLE SORRY & A LOT OF YOU</div>
+   <div class="choices"><button class="secondary" onclick="go('home')">Replay our universe</button></div>
+  </div>
+ </div>
+</section>
+</main>
+<script>
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let stars=[];
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';stars=Array.from({length:Math.min(130,Math.floor(innerWidth/3))},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.5+.3,a:Math.random()*.7+.15,s:Math.random()*.008+.002}))}
+function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);stars.forEach(s=>{s.a+=Math.sin(Date.now()*s.s)*.003;ctx.fillStyle=`rgba(255,220,240,${Math.max(.1,s.a)})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r*devicePixelRatio,0,Math.PI*2);ctx.fill()});requestAnimationFrame(draw)}addEventListener('resize',resize);resize();draw();
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));const el=document.getElementById(id);el.classList.remove('hidden');el.scrollIntoView({behavior:'smooth'});history.replaceState(null,'','#'+id)}
+function playfulNo(){const b=document.getElementById('noBtn');const lines=['Oho, madam is negotiating now?','Fair. I did fall asleep, after all.','I will earn it. No shortcuts.','That was not a no forever, was it?'];document.getElementById('teaseLine').textContent=lines[Math.floor(Math.random()*lines.length)];b.style.transform=`translate(${Math.random()*24-12}px,${Math.random()*12-6}px)`}
+function celebrate(){for(let i=0;i<24;i++){let e=document.createElement('div');e.className='spark';e.textContent=['♥','✦','♡'][i%3];e.style.left=Math.random()*100+'vw';e.style.bottom='-20px';e.style.setProperty('--dx',(Math.random()*160-80)+'px');document.body.appendChild(e);setTimeout(()=>e.remove(),1900)}}
+document.querySelectorAll('.tilt').forEach(c=>{c.addEventListener('pointermove',e=>{let r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',x*5+'deg');c.style.setProperty('--rx',-y*5+'deg')});c.addEventListener('pointerleave',()=>{c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')})});
+</script>
+</body></html>
